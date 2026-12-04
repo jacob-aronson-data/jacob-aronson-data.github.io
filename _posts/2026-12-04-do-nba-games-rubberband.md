@@ -17,7 +17,8 @@ As both a data analyst and a fan, I understand both of the above arguments. In t
 
 ## From Qualitative to Quantitative
 
-One of the challenges here is that there is no singular way to quantify what rubber-banding means. Unlike many classic sports applications ("is X team more likely to win if Y"), the number 
+One of the challenges here is that there is no singular way to quantify what rubber-banding means. Unlike many classic sports applications ("is X team more likely to win if Y"), quantifying the problem here is pretty subjective, both in terms of the grouping level (play, quarter, game) and what constitutes "rubberbanding". I'm going to start with a pretty simple quantification of rubberbanding. Since rubberbanding involves the trailing team outscoring the leading team to recover the deficit, the premise of rubberbanding implies that more points are scored by the trailing team. I slightly reframed this to a probability -- what are the chances that the next basket in a game is scored by the trailing team?
+
 
 | Quarter | Leading Team Scores | Trailing Team Scores | Was Tied |
 | :--------: | :--------: | :--------: | :--------:|
