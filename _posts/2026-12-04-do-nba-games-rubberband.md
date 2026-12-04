@@ -26,3 +26,16 @@ One of the challenges here is that there is no singular way to quantify what rub
 | 4 | 47.0%     | 50.3%     | 2.8% |
 | All | 45.2%     | 50.4%     | 4.3% |
 
+At first, I thought this was a striking result, but the statistician in me wanted to confirm. To do so, I tried two controls -- shuffling the order of the baskets in the game, and simulating entire random games with alternating possessions. In both cases, a similar outcome occurred! After a lot of thinking and (mostly) understanding the combinatorics of the problem, it seems the trailer is systematically more likely -- I think it has something to do with rapid score alternation in close games. The best explanation of this phenomenon I could find is in this paper, [On Card Guessing With Two Types of Cards]([https://example.com](https://arxiv.org/pdf/2303.04609).
+
+| Quarter | Leading Team Scores | Trailing Team Scores | Was Tied |
+|:-------:|:-------------------:|:--------------------:|:--------:|
+| 1       | 44.8%               | 45.9%                | 9.3%     |
+| 2       | 46.9%               | 49.6%                | 3.4%     |
+| 3       | 46.9%               | 50.3%                | 2.9%     |
+| 4       | 46.5%               | 50.9%                | 2.6%     |
+| All     | 46.3%               | 49.2%                | 4.5%     |
+
+To escape the dependence and combinatorics I accidentally stumbled into, I decided to set a new premise in order to achieve (more) event independence. Now, I will start with a given margin and consider the probability that the next point is scored by the team leading by that much or trailing by that much.
+
+
