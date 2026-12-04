@@ -3,6 +3,8 @@ title: 'Have Hydration Breaks "Broken" the World Cup?'
 date: 2026-12-04 12:18:00 -0500
 categories: [Sports, Soccer]
 tags: [world-cup, soccer, analytics, data-visualization]
+image:
+  path: /assets/img/ydyd.png
 ---
 
 The 2026 FIFA World Cup has arrived, introducing multiple changes to the tournament's format like a 3-country hosting tandem and an expanded 48-team field. The most controversial of the changes is the inclusion of mandatory hydration breaks—stoppages around the mid-points of each half to prioritize the safety of players during a hot North American summer.
