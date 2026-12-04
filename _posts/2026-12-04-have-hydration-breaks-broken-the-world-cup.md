@@ -30,7 +30,7 @@ Digging into the data, some instances of momentum changes seem to crop up. For e
 
 Fans came to the same conclusion in regards to the **Canada vs. Bosnia and Herzegovina** game, where the first hydration break flipped the momentum to Canada's side while the second seemed to eliminate any momentum in the game altogether.
 
-![Canada vs. Bosnia and Herzegovina Match Momentum](/assets/img/canada-bosnia-momentum.png)
+<!-- ![Canada vs. Bosnia and Herzegovina Match Momentum](/assets/img/canada-bosnia-momentum.png) -->
 
 ## Does the Claim Hold Up?
 
@@ -40,11 +40,11 @@ The metric in focus is the magnitude (absolute value) of the difference in momen
 
 To help visualize this, I put the new metric next to the original plot for the Canada vs. Bosnia and Herzegovina game. At moments of drastic change, such as the switch from positive to negative momentum at 21 minutes, there are the largest peaks in the metric, while moments of stability like 29' to 34' and 69' to 76' have very low values of the metric.
 
-![Momentum Magnitude Comparison - Canada vs. Bosnia](/assets/img/canada-bosnia-magnitude.png)
+<!-- ![Momentum Magnitude Comparison - Canada vs. Bosnia](/assets/img/canada-bosnia-magnitude.png) -->
 
 In theory, adding up these plots across all of the games (or at least the 10 that have been contested thus far) should reveal the minutes that are most prone to drastic changes in momentum.
 
-![Aggregate Momentum Change Across Matches](/assets/img/aggregate-momentum-change.png)
+<!-- ![Aggregate Momentum Change Across Matches](/assets/img/aggregate-momentum-change.png) -->
 
 The result is ... not very striking (soccer pun intended). If the hydration breaks really had a major effect, we would expect big spikes in total momentum change around **27' to 32'** and **72' to 77'**, 5 minutes after the respective hydration breaks. This is not only the case for 5-minute gaps – I extended my analysis to all possible lags from 1 minute to 10 minutes, coming up with a similar result every time.
 
@@ -56,7 +56,7 @@ Another theory I have is that the **hydration breaks are serving as tactical opp
 
 In the **Australia vs. Turkey** game, Australia managed to score right after their first hydration break, and **Brazil** found a way to score a goal coming out of a hydration break in the direct aftermath of conceding to Morocco.
 
-![Australia vs. Turkey and Brazil vs. Morocco Post-Break Goals](/assets/img/tactical-adjustments-goals.png)
+<!-- ![Australia vs. Turkey and Brazil vs. Morocco Post-Break Goals](/assets/img/tactical-adjustments-goals.png) -->
 
 Tactical advantage and goalscoring is highly correlated with momentum, and may feel like momentum in the moment, but they are two separate metrics (which might explain the lack of correlation visibly present in momentum data, despite the feeling being so strong).
 
