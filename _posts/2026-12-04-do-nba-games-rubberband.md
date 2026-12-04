@@ -11,25 +11,11 @@ Huge comebacks have become common-place in the modern NBA. Whether you're watchi
 
 Any NBA fan would tell you the exact opposite -- that leads are just lead _changes_ waiting to happen. There are tons of theories out there as to why: losing teams upping their effort, winning teams withholding their best strategy, referees leaning towards losing teams. This phenomenon has been colloquially dubbed "rubberbanding", describing the way the margin stretches out from a close game but seems to "snap back"
 
-As both a data analyst and a fan, I understand both of the above arguments. In this article, I will try to strip away the bias and subjectivity of the rollercoaster that is watching basketball in order to answer the question **Do NBA games actually rubberband?**
+As both a data analyst and a fan, I understand both of the above arguments. In this article, I will try to strip away the bias and subjectivity of the rollercoaster that is watching basketball in order to answer the question: 
 
-> This is a tip callout box. Use it to highlight key takeaways from your analysis.
-{: .prompt-tip }
+### **Do NBA games actually rubberband?**
 
-## Sample Data Table
+## Re-Interpreting the Question
 
-| Time Left (sec) | Margin | Win Probability |
-| :--- | :--- | :--- |
-| 2880 | 0 | 50.0% |
-| 600 | 10 | 84.2% |
-| 60 | 5 | 91.5% |
+The question I just asked is a reall
 
-## Sample Code Block
-
-```sql
-SELECT
-  time_left,
-  margin,
-  COUNT(*) AS sample_size
-FROM nba_play_by_play
-GROUP BY time_left, margin;
