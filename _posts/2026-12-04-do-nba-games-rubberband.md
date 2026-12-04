@@ -7,7 +7,8 @@ tags: [nba, analytics]
 
 ## Overview
 
-In sports analytics, "rubberbanding" refers to the phenomenon where trailing teams close large point deficits faster than expected. Below is a quick test of Chirpy's formatting elements.
+Huge comebacks have become common-place in the modern NBA. Whether you're watching a game on a random Tuesday in December or game 4 of the finals (go knicks!), even the largest leads seem like they will inevitable shrink back to 0. From a naive statistical perspective, this is actually pretty surprising; based on the existing data, the best prediction available is that the team who has scored more will continue to score more.
+
 
 > This is a tip callout box. Use it to highlight key takeaways from your analysis.
 {: .prompt-tip }
