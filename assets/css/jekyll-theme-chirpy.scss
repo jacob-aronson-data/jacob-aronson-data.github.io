@@ -1,0 +1,96 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main {%- if jekyll.environment == 'production' -%}.bundle{%- endif -%}';
+
+/* --- 1. Logo Styling (No Circle, Larger Width) --- */
+#avatar {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  width: 11rem !important;
+  height: auto !important;
+}
+
+#avatar img {
+  border-radius: 0 !important;
+  object-fit: contain !important;
+}
+
+/* --- 2. Layered Light Mode: Darker Grays + Blue (#003F91) & Orange (#FD6300) --- */
+html[data-mode='light'],
+html:not([data-mode]) {
+  /* Three-tier gray hierarchy so cards lift off the page */
+  --main-bg: #f1f4f8;          /* Soft cool-gray main background */
+  --sidebar-bg: #e2e8f0;       /* Noticeably darker slate-gray sidebar */
+  --card-bg: #ffffff;          /* Crisp white cards that pop forward */
+  --card-hovor-bg: #f8fafc;
+
+  /* Typography & subtle dividers */
+  --heading-color: #0f172a;
+  --text-color: #1e293b;
+  --text-muted-color: #475569;
+  --main-border-color: #cbd5e1;
+
+  /* Royal Blue (#003F91) for primary structural accents */
+  --link-color: #003F91;
+  --sidebar-active-color: #ffffff;
+  --tag-bg: #e0e7ff;
+  --tag-border: #003F91;
+  --tag-hover: #003F91;
+  --btn-active-bg: #003F91;
+  --btn-active-border-color: #FD6300;
+}
+
+/* Sidebar separation + subtle orange left edge */
+html[data-mode='light'] #sidebar,
+html:not([data-mode]) #sidebar {
+  border-right: 1px solid #cbd5e1;
+  box-shadow: inset 3px 0 0 #FD6300;
+}
+
+/* Active sidebar tab: Royal Blue pill with Orange left bar */
+html[data-mode='light'] #sidebar ul li.nav-item.active .nav-link,
+html:not([data-mode]) #sidebar ul li.nav-item.active .nav-link {
+  background-color: #003F91 !important;
+  border-left: 3px solid #FD6300;
+  color: #ffffff !important;
+}
+
+/* Post cards: Crisp white elevated on darker gray with subtle shadow + orange hover */
+html[data-mode='light'] #post-list .card-wrapper,
+html:not([data-mode]) #post-list .card-wrapper {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+html[data-mode='light'] #post-list .card-wrapper:hover,
+html:not([data-mode]) #post-list .card-wrapper:hover {
+  border-color: #FD6300 !important;
+  box-shadow: 0 4px 12px rgba(0, 63, 145, 0.1);
+}
+
+/* Right-hand panel ("Recently Updated" / "Trending Tags") visual anchor */
+html[data-mode='light'] #panel-wrapper .access > section,
+html:not([data-mode]) #panel-wrapper .access > section {
+  border-left: 2px solid #cbd5e1;
+  padding-left: 0.85rem;
+}
+
+/* Orange hover accents for links & section underlines */
+html[data-mode='light'] a:hover,
+html:not([data-mode]) a:hover {
+  color: #FD6300 !important;
+}
+
+html[data-mode='light'] .post-content h2,
+html:not([data-mode]) .post-content h2 {
+  border-bottom: 2px solid rgba(0, 63, 145, 0.15);
+  padding-bottom: 0.35rem;
+}
