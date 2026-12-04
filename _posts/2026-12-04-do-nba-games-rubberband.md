@@ -19,9 +19,10 @@ One of the challenges here is that there is no singular way to quantify what rub
 
 
 | Quarter | Leading Team Scores | Trailing Team Scores | Was Tied |
-| :--------: | :--------: | :--------: | :--------:|
+| :---: | :--------: | :--------: | :--------:|
 | 1 | 41.3%     | 51.3%     | 7.5% |
 | 2 | 45.9%     | 50.1%     | 4.0%|
 | 3 | 46.7%     | 50.1%     | 3.2% |
 | 4 | 47.0%     | 50.3%     | 2.8% |
 | All | 45.2%     | 50.4%     | 4.3% |
+
