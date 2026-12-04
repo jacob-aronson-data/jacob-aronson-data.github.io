@@ -15,7 +15,6 @@ As both a data analyst and a fan, I understand both of the above arguments. In t
 
 ### **Do NBA games actually rubberband?**
 
-## Re-Interpreting the Question
+## From Qualitative to Quantitative
 
-The question I just asked is a reall
-
+One of the challenges here is that there is no singular way to quantify what rubber-banding means. Unlike many classic sports applications ("is X team more likely to win if Y"), the number 
