@@ -8,16 +8,28 @@
 /* prettier-ignore */
 @use 'main {%- if jekyll.environment == 'production' -%}.bundle{%- endif -%}';
 
-/* --- 1. Logo Styling (No Circle, Larger Width) --- */
+/* --- 1. Logo Styling (Centered & Larger) --- */
+#sidebar .profile-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+
 #avatar {
   border-radius: 0 !important;
   box-shadow: none !important;
-  width: 11rem !important;
-  height: auto !important;
+  width: 9.5rem !important;
+  height: 9.5rem !important;
+  margin: 0 auto 0.75rem auto !important;
 }
 
 #avatar img {
   border-radius: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
   object-fit: contain !important;
 }
 
