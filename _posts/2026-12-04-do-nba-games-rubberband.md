@@ -370,5 +370,8 @@ gets_close_glm <- glm(becomes_close_later ~ prev_margin + overall_time_left, dat
 
 In this case, the model is very skewed towards the "true" outcome, with the intercept being e^1.598 (odds of 4.943, probability of ~83%). You can see the results of the model's predictions here. They are imperfect around the edge cases (I would expect 4 point games with 4 minutes left to go under a margin of 3 much more than 67% of the time) but generally show the trends of comeback likelihood in the NBA.
 
-<img width="1379" height="880" alt="image" src="https://github.com/user-attachments/assets/7ec39f0c-eae9-4af1-8cc8-459cca103fba" />
+<img width="1369" height="894" alt="image" src="https://github.com/user-attachments/assets/4cb79d20-e5be-4953-bd5e-b517997df63d" />
+
+To conclude whether this comeback likelihood is _disproportionate_ though, we need to compare to a control. For the chart below, I ran the same prediction model on 
+
 
