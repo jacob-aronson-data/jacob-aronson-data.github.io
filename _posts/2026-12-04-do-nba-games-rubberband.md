@@ -372,6 +372,12 @@ In this case, the model is very skewed towards the "true" outcome, with the inte
 
 <img width="1369" height="894" alt="image" src="https://github.com/user-attachments/assets/4cb79d20-e5be-4953-bd5e-b517997df63d" />
 
-To conclude whether this comeback likelihood is _disproportionate_ though, we need to compare to a control. For the chart below, I ran the same prediction model on 
+To conclude whether this comeback likelihood is _disproportionate_ though, we need to compare to a control. To do this, I ran the same prediction model on the randomized, possession-by-possession data, and got this similar model:
 
+<img width="524" height="86" alt="image" src="https://github.com/user-attachments/assets/a977c49c-20be-45f2-b16e-f39c8393a4b6" />
 
+In Tableau, I plotted the _difference_ between the probability of lead evaporation in the real data model **minus** the probability of lead evaporation in the random/control setting. If rubberbanding was a real phenomenon, the real data would show a larger than expected likelihood of lead disappearance.
+
+<img width="1369" height="935" alt="image" src="https://github.com/user-attachments/assets/4f8699ad-0cdd-4c23-9676-aa708b20a5c3" />
+
+Almost everywhere, the model based on the real data shows a higher probability of leads disappearing. This effect is strongest in the 10-20 point margin range and in the 1st quarter, but is consistent across the board (aside from the edge cases close to the end of the game).
