@@ -1,6 +1,6 @@
 ---
 title: "Do NBA Games Rubberband?"
-date: 2026-12-04 11:20:05 -0500
+date: 2026-12-06 11:20:05 -0500
 categories: [Sports, NBA]
 tags: [nba, analytics]
 image:
