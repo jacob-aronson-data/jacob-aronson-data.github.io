@@ -14,7 +14,7 @@ Huge comebacks have become common-place in the modern NBA. Whether you're watchi
 
 Any NBA fan would tell you the exact opposite -- that leads are just lead _changes_ waiting to happen. There are tons of theories out there as to why: losing teams upping their effort, winning teams withholding their best strategy, referees leaning towards losing teams. This phenomenon has been colloquially dubbed "rubberbanding", describing the way the margin stretches out from a close game but seems to "snap back"
 
-> As both a data analyst and a fan, I understand both of the above arguments. In this article, I will try to strip away the bias and subjectivity of the rollercoaster that is watching basketball in order to answer the question: **Do NBA games actually rubberband?**
+As both a data analyst and a fan, I understand both of the above arguments. In this article, I will try to strip away the bias and subjectivity of the rollercoaster that is watching basketball in order to answer the question: **Do NBA games actually rubberband?**
 
 ## Who Scores Next?
 
@@ -386,4 +386,10 @@ Almost everywhere, the model based on the real data shows a higher probability o
 
 ## Conclusion
 
-> Unfortunately, the way that this question was initially presented did not lend itself to a yes/no answer about whether rubber-banding is real. Instead, I hope I've left you with a few interesting perspectives on what it means to quantify rubber-banding, how to evaluate its presence against different types of controls, and where rubber-banding is most present in the NBA. I would love to hear what you think!
+Unfortunately, the way that this question was initially presented did not lend itself to a yes/no answer about whether rubber-banding is real. Instead, I hope I've left you with a few interesting perspectives on what it means to quantify rubber-banding, how to evaluate its presence against different types of controls, and where rubber-banding is most present in the NBA. I would love to hear what you think!
+ 
+## Appendix & References
+
+* **Companion R Script:** [nba_rubberbanding.R](/code/nba_rubberbanding.R) — Full data transformation pipeline, shuffling and alternating-possession control simulations, and logistic regression models.
+* **Play-by-Play Dataset:** [NBA Scoring Plays (2015–2026)](#) *(replace `#` with the URL to your data source, e.g., `hoopR`, Kaggle, or NBA Stats)* — Regular-season scoring plays filtered to regulation periods (Q1–Q4).
+* **Combinatorics Reference:** [On Card Guessing With Two Types of Cards](https://arxiv.org/pdf/2303.04609){: target="_blank"} — Theoretical background on sequential expectation bias when sampling without replacement.
