@@ -41,129 +41,279 @@ scoring_team_glm <- glm(leader_scored ~ prev_margin + overall_time_left, data = 
 
 <img width="531" height="125" alt="image" src="https://github.com/user-attachments/assets/578b7bfa-3997-47a1-ba4b-e9f2f1e7c4c3" />
 
-This model has its intercept at -0.05, meaning that for margins below ~30, the trailing team is always predicted to be more likely to score. Interestingly, the more time that is left, the more likely the trailer is to score, but wider margins skew the model towards the leading team -- a contradictory result to the chart above!
+This model has its intercept at -0.05, meaning that for margins below ~30, the trailing team is always predicted to be more likely to score. Interestingly, the more time that is left, the more likely the trailer is to score, but wider margins skew the model towards the leading team -- a contradictory result to the chart above.
 
-<div class="card p-4 my-4 shadow-sm" id="scoring-model-widget">
-  <h4 class="mt-0 mb-3">Leading Team Scoring Calculator</h4>
+### Use the applet below to try your own combinations of margin/time-remaining and see how this simple model estimates the likelihood of each team to score:
 
-  <!-- Toggle: Margin vs Full Score -->
-  <div class="mb-3">
-    <label class="form-label fw-bold d-block">Score Input Mode</label>
-    <div class="btn-group" role="group" aria-label="Score input mode">
-      <input type="radio" class="btn-check" name="inputMode" id="modeMargin" autocomplete="off" checked onchange="toggleScoreMode()">
-      <label class="btn btn-outline-primary btn-sm" for="modeMargin">Point Margin</label>
+<style>
+  .nba-calc-card {
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #dee2e6);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1.75rem 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    color: var(--text-color, #212529);
+    font-family: inherit;
+  }
+  .nba-calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color, #dee2e6);
+  }
+  .nba-calc-title {
+    margin: 0 !important;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .nba-mode-tabs {
+    display: inline-flex;
+    background: var(--main-bg, #f1f3f5);
+    padding: 3px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color, #dee2e6);
+  }
+  .nba-mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted-color, #6c757d);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .nba-mode-btn.active {
+    background: var(--card-bg, #ffffff);
+    color: var(--link-color, #0d6efd);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+  .nba-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .nba-field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted-color, #6c757d);
+    margin-bottom: 0.35rem;
+  }
+  .nba-field input,
+  .nba-field select {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color, #ced4da);
+    background: var(--main-bg, #f8f9fa);
+    color: var(--text-color, #212529);
+    box-sizing: border-box;
+  }
+  .nba-field input:focus,
+  .nba-field select:focus {
+    outline: none;
+    border-color: var(--link-color, #0d6efd);
+  }
+  .nba-results-box {
+    background: var(--main-bg, #f8f9fa);
+    border: 1px solid var(--border-color, #dee2e6);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .nba-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+  .nba-metric-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted-color, #6c757d);
+    margin-bottom: 0.25rem;
+  }
+  .nba-metric-val {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .nba-bar-wrapper {
+    margin: 0.75rem 0;
+  }
+  .nba-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .nba-bar-track {
+    height: 10px;
+    width: 100%;
+    background: #e05353;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .nba-bar-fill {
+    height: 100%;
+    background: #2b8a3e;
+    transition: width 0.25s ease;
+  }
+  .nba-context-note {
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border-color, #dee2e6);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--text-color, #495057);
+  }
+  @media (max-width: 576px) {
+    .nba-metrics {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+  }
+</style>
 
-      <input type="radio" class="btn-check" name="inputMode" id="modeScore" autocomplete="off" onchange="toggleScoreMode()">
-      <label class="btn btn-outline-primary btn-sm" for="modeScore">Full Score</label>
+<div class="nba-calc-card" id="nba-model-widget">
+  <div class="nba-calc-header">
+    <div>
+      <h4 class="nba-calc-title">Next-Score Probability Calculator (NBA)</h4>
+      <small style="color: var(--text-muted-color, #6c757d);">Logistic regression model predicting whether the leading team scores next</small>
+    </div>
+    <div class="nba-mode-tabs">
+      <button type="button" class="nba-mode-btn active" id="btnModeMargin" onclick="setScoreMode('margin')">Point Margin</button>
+      <button type="button" class="nba-mode-btn" id="btnModeScore" onclick="setScoreMode('score')">Full Score</button>
     </div>
   </div>
-
-  <!-- Margin Input -->
-  <div id="marginInputGroup" class="mb-3">
-    <label for="marginVal" class="form-label">Lead Margin (Points)</label>
-    <input type="number" id="marginVal" class="form-control" value="5" min="0" oninput="calculateModel()">
-  </div>
-
-  <!-- Full Score Inputs -->
-  <div id="scoreInputGroup" class="row g-2 mb-3" style="display: none;">
-    <div class="col-6">
-      <label for="teamAScore" class="form-label">Team A Score</label>
-      <input type="number" id="teamAScore" class="form-control" value="88" min="0" oninput="calculateModel()">
-    </div>
-    <div class="col-6">
-      <label for="teamBScore" class="form-label">Team B Score</label>
-      <input type="number" id="teamBScore" class="form-control" value="83" min="0" oninput="calculateModel()">
+  <div class="nba-grid" id="marginRow">
+    <div class="nba-field">
+      <label for="nbaMarginInput">Current Lead Margin (Points)</label>
+      <input type="number" id="nbaMarginInput" value="10" min="0" max="100" oninput="updateNbaModel()">
     </div>
   </div>
-
-  <!-- Game Clock Inputs -->
-  <div class="row g-2 mb-3">
-    <div class="col-md-4">
-      <label for="quarterSelect" class="form-label">Quarter / Period</label>
-      <select id="quarterSelect" class="form-select" onchange="calculateModel()">
-        <option value="1">1st Quarter</option>
-        <option value="2">2nd Quarter</option>
-        <option value="3">3rd Quarter</option>
-        <option value="4" selected>4th Quarter</option>
+  <div class="nba-grid" id="scoreRow" style="display: none;">
+    <div class="nba-field">
+      <label for="nbaScoreA">Team A Score</label>
+      <input type="number" id="nbaScoreA" value="98" min="0" max="250" oninput="updateNbaModel()">
+    </div>
+    <div class="nba-field">
+      <label for="nbaScoreB">Team B Score</label>
+      <input type="number" id="nbaScoreB" value="88" min="0" max="250" oninput="updateNbaModel()">
+    </div>
+  </div>
+  <div class="nba-grid">
+    <div class="nba-field">
+      <label for="nbaQuarter">Quarter / Period</label>
+      <select id="nbaQuarter" onchange="updateNbaModel()">
+        <option value="1">1st Quarter (Q1)</option>
+        <option value="2">2nd Quarter (Q2)</option>
+        <option value="3">3rd Quarter (Q3)</option>
+        <option value="4" selected>4th Quarter (Q4)</option>
         <option value="5">Overtime (OT)</option>
       </select>
     </div>
-    <div class="col-6 col-md-4">
-      <label for="minsLeft" class="form-label">Minutes Left</label>
-      <input type="number" id="minsLeft" class="form-control" value="2" min="0" max="15" oninput="calculateModel()">
+    <div class="nba-field">
+      <label for="nbaMins">Minutes Left in Period</label>
+      <input type="number" id="nbaMins" value="4" min="0" max="12" oninput="updateNbaModel()">
     </div>
-    <div class="col-6 col-md-4">
-      <label for="secsLeft" class="form-label">Seconds Left</label>
-      <input type="number" id="secsLeft" class="form-control" value="30" min="0" max="59" oninput="calculateModel()">
+    <div class="nba-field">
+      <label for="nbaSecs">Seconds Left in Period</label>
+      <input type="number" id="nbaSecs" value="30" min="0" max="59" oninput="updateNbaModel()">
     </div>
   </div>
-
-  <!-- Output Display -->
-  <div class="p-3 rounded border bg-body-tertiary mt-3">
-    <div class="row text-center">
-      <div class="col-6 border-end">
-        <small class="text-muted text-uppercase d-block">Probability</small>
-        <span id="probOutput" class="fs-4 fw-bold text-primary">--%</span>
+  <div class="nba-results-box">
+    <div class="nba-metrics">
+      <div>
+        <div class="nba-metric-label">Leading Team Prob.</div>
+        <div class="nba-metric-val" id="resProbLead" style="color: #2b8a3e;">--%</div>
       </div>
-      <div class="col-6">
-        <small class="text-muted text-uppercase d-block">Odds (Decimal / Ratio)</small>
-        <span id="oddsOutput" class="fs-4 fw-bold">--</span>
+      <div>
+        <div class="nba-metric-label">Odds (Lead : Trail)</div>
+        <div class="nba-metric-val" id="resOdds">--</div>
+      </div>
+      <div>
+        <div class="nba-metric-label">Implied Moneyline</div>
+        <div class="nba-metric-val" id="resMoneyline">--</div>
       </div>
     </div>
-    <div class="text-center mt-2">
-      <small id="debugInfo" class="text-muted">Margin: 5 | Total Seconds Left: 150s</small>
+    <div class="nba-bar-wrapper">
+      <div class="nba-bar-labels">
+        <span style="color: #2b8a3e;">Leader Scores: <span id="barLeadText">--%</span></span>
+        <span style="color: #e05353;">Trailer Scores: <span id="barTrailText">--%</span></span>
+      </div>
+      <div class="nba-bar-track">
+        <div class="nba-bar-fill" id="barLeadFill" style="width: 50%;"></div>
+      </div>
     </div>
+    <div class="nba-context-note" id="nbaContextNote"></div>
   </div>
 </div>
 
 <script>
-  // Change to 900 for 15-min quarters (NFL), or 600 for 10-min quarters (FIBA/WNBA)
-  const QUARTER_LENGTH_SECONDS = 720; 
-
-  function toggleScoreMode() {
-    const isMargin = document.getElementById('modeMargin').checked;
-    document.getElementById('marginInputGroup').style.display = isMargin ? 'block' : 'none';
-    document.getElementById('scoreInputGroup').style.display = isMargin ? 'none' : 'flex';
-    calculateModel();
-  }
-
-  function calculateModel() {
-    // 1. Determine Margin
-    let margin = 0;
-    if (document.getElementById('modeMargin').checked) {
-      margin = Math.abs(parseFloat(document.getElementById('marginVal').value) || 0);
+(function() {
+  var currentMode = 'margin';
+  window.setScoreMode = function(mode) {
+    currentMode = mode;
+    document.getElementById('btnModeMargin').className = mode === 'margin' ? 'nba-mode-btn active' : 'nba-mode-btn';
+    document.getElementById('btnModeScore').className = mode === 'score' ? 'nba-mode-btn active' : 'nba-mode-btn';
+    document.getElementById('marginRow').style.display = mode === 'margin' ? 'grid' : 'none';
+    document.getElementById('scoreRow').style.display = mode === 'score' ? 'grid' : 'none';
+    window.updateNbaModel();
+  };
+  window.updateNbaModel = function() {
+    var margin = 0;
+    var scoreNote = '';
+    if (currentMode === 'margin') {
+      margin = Math.abs(parseFloat(document.getElementById('nbaMarginInput').value) || 0);
     } else {
-      const scoreA = parseFloat(document.getElementById('teamAScore').value) || 0;
-      const scoreB = parseFloat(document.getElementById('teamBScore').value) || 0;
-      margin = Math.abs(scoreA - scoreB);
+      var sA = parseFloat(document.getElementById('nbaScoreA').value) || 0;
+      var sB = parseFloat(document.getElementById('nbaScoreB').value) || 0;
+      margin = Math.abs(sA - sB);
+      if (sA > sB) scoreNote = ' (Team A leads by ' + margin + ')';
+      else if (sB > sA) scoreNote = ' (Team B leads by ' + margin + ')';
+      else scoreNote = ' (Tied game)';
     }
-
-    // 2. Determine Overall Time Left (in seconds)
-    const quarter = parseInt(document.getElementById('quarterSelect').value, 10);
-    const mins = Math.max(0, parseFloat(document.getElementById('minsLeft').value) || 0);
-    const secs = Math.max(0, parseFloat(document.getElementById('secsLeft').value) || 0);
-    
-    const currentQuarterSecondsLeft = (mins * 60) + secs;
-    const remainingFullQuarters = quarter <= 4 ? (4 - quarter) : 0;
-    const overallTimeLeft = (remainingFullQuarters * QUARTER_LENGTH_SECONDS) + currentQuarterSecondsLeft;
-
-    // 3. Logistic Regression Formula from your R output
-    const intercept = -0.05016;
-    const coefMargin = 0.001461;
-    const coefTime = -0.0001088;
-
-    const logOdds = intercept + (coefMargin * margin) + (coefTime * overallTimeLeft);
-    const odds = Math.exp(logOdds);
-    const probability = 1 / (1 + Math.exp(-logOdds));
-
-    // 4. Update UI
-    document.getElementById('probOutput').innerText = (probability * 100).toFixed(2) + '%';
-    document.getElementById('oddsOutput').innerText = odds.toFixed(3) + ' : 1';
-    document.getElementById('debugInfo').innerText = 
-      `Margin: ${margin} pts | Overall Time Left: ${overallTimeLeft}s`;
-  }
-
-  // Run once on page load to populate initial values
-  document.addEventListener('DOMContentLoaded', calculateModel);
+    var q = parseInt(document.getElementById('nbaQuarter').value, 10);
+    var mins = Math.max(0, Math.min(12, parseFloat(document.getElementById('nbaMins').value) || 0));
+    var secs = Math.max(0, Math.min(59, parseFloat(document.getElementById('nbaSecs').value) || 0));
+    var qSecsLeft = (mins * 60) + secs;
+    var remQuarters = q <= 4 ? (4 - q) : 0;
+    var totalSecsLeft = (remQuarters * 720) + qSecsLeft;
+    var z = -0.05016 + (0.001461 * margin) - (0.0001088 * totalSecsLeft);
+    var odds = Math.exp(z);
+    var probLead = 1 / (1 + Math.exp(-z));
+    var probTrail = 1 - probLead;
+    var pctLead = (probLead * 100).toFixed(2);
+    var pctTrail = (probTrail * 100).toFixed(2);
+    var ml = probLead >= 0.5
+      ? '-' + Math.round((probLead / (1 - probLead)) * 100)
+      : '+' + Math.round(((1 - probLead) / probLead) * 100);
+    document.getElementById('resProbLead').textContent = pctLead + '%';
+    document.getElementById('resOdds').textContent = odds.toFixed(3) + ' : 1';
+    document.getElementById('resMoneyline').textContent = ml;
+    document.getElementById('barLeadText').textContent = pctLead + '%';
+    document.getElementById('barTrailText').textContent = pctTrail + '%';
+    document.getElementById('barLeadFill').style.width = pctLead + '%';
+    var breakevenMargin = Math.ceil((0.05016 + 0.0001088 * totalSecsLeft) / 0.001461);
+    var favored = probLead > 0.5 ? 'leading team' : 'trailing team';
+    document.getElementById('nbaContextNote').innerHTML =
+      '<strong>Model Takeaway:</strong> With <strong>' + totalSecsLeft.toLocaleString() + 's</strong> left in regulation and a <strong>' + margin + '-pt</strong> margin' + scoreNote + ', the model favors the <strong>' + favored + '</strong> to score next (' + pctLead + '% vs. ' + pctTrail + '%). At this exact timestamp, the leader needs a <strong>' + breakevenMargin + '+ pt</strong> lead to cross 50%.';
+  };
+  window.updateNbaModel();
+})();
 </script>
 
