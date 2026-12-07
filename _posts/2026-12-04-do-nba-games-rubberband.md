@@ -13,7 +13,7 @@ Any NBA fan would tell you the exact opposite -- that leads are just lead _chang
 
 As both a data analyst and a fan, I understand both of the above arguments. In this article, I will try to strip away the bias and subjectivity of the rollercoaster that is watching basketball in order to answer the question: **Do NBA games actually rubberband?**
 
-## From Qualitative to Quantitative
+## Who Scores Next?
 
 One of the challenges here is that there is no singular way to quantify what rubber-banding means. Unlike many classic sports applications ("is X team more likely to win if Y"), quantifying the problem here is pretty subjective, both in terms of the grouping level (play, quarter, game) and what constitutes "rubberbanding". I'm going to start with a pretty simple quantification of rubberbanding. Since rubberbanding involves the trailing team outscoring the leading team to recover the deficit, the premise of rubberbanding implies that more points are scored by the trailing team. I slightly reframed this to a probability -- what are the chances that the next basket in a game is scored by the trailing team?
 
@@ -357,3 +357,18 @@ This model has its intercept at -0.05, meaning that for margins below ~30, the t
   window.updateNbaModel();
 })();
 </script>
+
+## Will the Lead Last?
+
+Another way to quantify the concept of rubber-banding is based on the theory that leads tend to evaporate. To get a better understanding of this, I fit a similar logistic model to the above that takes the margin and time remaining, and outputs the odds that that lead will disappear over the course of the rest of the game. For the purposes of this analysis, I consider margin <= 3 to be "no lead", since those are one-possession games that can swap leads with one shot.
+
+```
+gets_close_glm <- glm(becomes_close_later ~ prev_margin + overall_time_left, data = df, family = binomial(link = "logit"))
+```
+
+<img width="519" height="126" alt="image" src="https://github.com/user-attachments/assets/1550a139-1cfc-4310-b275-5d424d9b826e" />
+
+In this case, the model is very skewed towards the "true" outcome, with the intercept being e^1.598 (odds of 4.943, probability of ~83%). You can see the results of the model's predictions here. They are imperfect around the edge cases (I would expect 4 point games with 4 minutes left to go under a margin of 3 much more than 67% of the time) but generally show the trends of comeback likelihood in the NBA.
+
+<img width="1379" height="880" alt="image" src="https://github.com/user-attachments/assets/7ec39f0c-eae9-4af1-8cc8-459cca103fba" />
+
