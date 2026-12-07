@@ -41,4 +41,13 @@ To escape the dependence and combinatorics I accidentally stumbled into, I decid
 ![Who Scores Next](/assets/img/who_scores_next.png)
 _Figure 1: Probability of who scores next based on current game margin._
 
-It looks like for any given margin, the trailing team is more likely to score. The effect seems to increase with the size of the margin, with the largest spike at the jump from a 30 to 31 point margin.
+It looks like for any given margin, the trailing team is more likely to score. The effect seems to increase with the size of the margin, with the largest spike at the jump from a 30 to 31 point margin. To get a better understanding of this phenomenon, I fit a binary logistic regression model:
+
+```
+scoring_team_glm <- glm(leader_scored ~ prev_margin + overall_time_left, data = df, family = binomial(link = "logit"))
+```
+
+<img width="531" height="125" alt="image" src="https://github.com/user-attachments/assets/578b7bfa-3997-47a1-ba4b-e9f2f1e7c4c3" />
+
+This model has its intercept at -0.05, meaning that for margins below ~30, the trailing team is always predicted to be more likely to score. Interestingly, the more time that is left, the more likely the trailer is to score, but wider margins skew the model towards the leading team -- a contradictory result to the chart above!
+
