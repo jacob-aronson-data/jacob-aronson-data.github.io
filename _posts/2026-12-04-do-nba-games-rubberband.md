@@ -3,6 +3,9 @@ title: "Do NBA Games Rubberband?"
 date: 2026-12-04 11:20:05 -0500
 categories: [Sports, NBA]
 tags: [nba, analytics]
+image:
+  path: /assets/img/who_scores_next.png
+  alt: Probability of who scores next based on current game margin
 ---
 
 ## Introduction
@@ -11,22 +14,21 @@ Huge comebacks have become common-place in the modern NBA. Whether you're watchi
 
 Any NBA fan would tell you the exact opposite -- that leads are just lead _changes_ waiting to happen. There are tons of theories out there as to why: losing teams upping their effort, winning teams withholding their best strategy, referees leaning towards losing teams. This phenomenon has been colloquially dubbed "rubberbanding", describing the way the margin stretches out from a close game but seems to "snap back"
 
-As both a data analyst and a fan, I understand both of the above arguments. In this article, I will try to strip away the bias and subjectivity of the rollercoaster that is watching basketball in order to answer the question: **Do NBA games actually rubberband?**
+> As both a data analyst and a fan, I understand both of the above arguments. In this article, I will try to strip away the bias and subjectivity of the rollercoaster that is watching basketball in order to answer the question: **Do NBA games actually rubberband?**
 
 ## Who Scores Next?
 
 One of the challenges here is that there is no singular way to quantify what rubber-banding means. Unlike many classic sports applications ("is X team more likely to win if Y"), quantifying the problem here is pretty subjective, both in terms of the grouping level (play, quarter, game) and what constitutes "rubberbanding". I'm going to start with a pretty simple quantification of rubberbanding. Since rubberbanding involves the trailing team outscoring the leading team to recover the deficit, the premise of rubberbanding implies that more points are scored by the trailing team. I slightly reframed this to a probability -- what are the chances that the next basket in a game is scored by the trailing team?
 
-
 | Quarter | Leading Team Scores | Trailing Team Scores | Was Tied |
-| :---: | :--------: | :--------: | :--------:|
-| 1 | 41.3%     | 51.3%     | 7.5% |
-| 2 | 45.9%     | 50.1%     | 4.0%|
-| 3 | 46.7%     | 50.1%     | 3.2% |
-| 4 | 47.0%     | 50.3%     | 2.8% |
-| All | 45.2%     | 50.4%     | 4.3% |
+| :-----: | :-----------------: | :------------------: | :------: |
+| 1       | 41.3%               | 51.3%                | 7.5%     |
+| 2       | 45.9%               | 50.1%                | 4.0%     |
+| 3       | 46.7%               | 50.1%                | 3.2%     |
+| 4       | 47.0%               | 50.3%                | 2.8%     |
+| All     | 45.2%               | 50.4%                | 4.3%     |
 
-At first, I thought this was a striking result, but the statistician in me wanted to confirm. To do so, I tried two controls -- shuffling the order of the baskets in the game, and simulating entire random games with alternating possessions. In both cases, a similar outcome occurred, but for different reasons. In the case of shuffling the order of the baskets, the game becomes a combinatorics problem favoring the trailing team (similar to the conclusion in "On Card Guessing With Two Types of Cards" https://arxiv.org/pdf/2303.04609), and in the case of alternating baskets, periods of lead swapping (i.e. 2-3, 4-3, 4-5, etc...) contribute to that bias toward the trailing team.
+At first, I thought this was a striking result, but the statistician in me wanted to confirm. To do so, I tried two controls -- shuffling the order of the baskets in the game, and simulating entire random games with alternating possessions. In both cases, a similar outcome occurred, but for different reasons. In the case of shuffling the order of the baskets, the game becomes a combinatorics problem favoring the trailing team (similar to the conclusion in "[On Card Guessing With Two Types of Cards](https://arxiv.org/pdf/2303.04609)"), and in the case of alternating baskets, periods of lead swapping (i.e. 2-3, 4-3, 4-5, etc...) contribute to that bias toward the trailing team.
 
 To escape the dependence and combinatorics I accidentally stumbled into, I decided to set a new premise in order to achieve (more) event independence. Now, I will start with a given margin and consider the probability that the next point is scored by the team leading by that much or trailing by that much.
 
@@ -35,11 +37,11 @@ _Figure 1: Probability of who scores next based on current game margin._
 
 It looks like for any given margin, the trailing team is more likely to score. The effect seems to increase with the size of the margin, with the largest spike at the jump from a 30 to 31 point margin. To get a better understanding of this phenomenon, I fit a binary logistic regression model:
 
-```
+```r
 scoring_team_glm <- glm(leader_scored ~ prev_margin + overall_time_left, data = df, family = binomial(link = "logit"))
 ```
 
-<img width="531" height="125" alt="image" src="https://github.com/user-attachments/assets/578b7bfa-3997-47a1-ba4b-e9f2f1e7c4c3" />
+![Next-score logistic regression output](https://github.com/user-attachments/assets/578b7bfa-3997-47a1-ba4b-e9f2f1e7c4c3)
 
 This model has its intercept at -0.05, meaning that for margins below ~30, the trailing team is always predicted to be more likely to score. Interestingly, the more time that is left, the more likely the trailer is to score, but wider margins skew the model towards the leading team -- a contradictory result to the chart above.
 
@@ -362,26 +364,26 @@ This model has its intercept at -0.05, meaning that for margins below ~30, the t
 
 Another way to quantify the concept of rubber-banding is based on the theory that leads tend to evaporate. To get a better understanding of this, I fit a similar logistic model to the above that takes the margin and time remaining, and outputs the odds that that lead will disappear over the course of the rest of the game. For the purposes of this analysis, I consider margin <= 3 to be "no lead", since those are one-possession games that can swap leads with one shot.
 
-```
+```r
 gets_close_glm <- glm(becomes_close_later ~ prev_margin + overall_time_left, data = df, family = binomial(link = "logit"))
 ```
 
-<img width="519" height="126" alt="image" src="https://github.com/user-attachments/assets/1550a139-1cfc-4310-b275-5d424d9b826e" />
+![Lead evaporation logistic regression output](https://github.com/user-attachments/assets/1550a139-1cfc-4310-b275-5d424d9b826e)
 
 In this case, the model is very skewed towards the "true" outcome, with the intercept being e^1.598 (odds of 4.943, probability of ~83%). You can see the results of the model's predictions here. They are imperfect around the edge cases (I would expect 4 point games with 4 minutes left to go under a margin of 3 much more than 67% of the time) but generally show the trends of comeback likelihood in the NBA.
 
-<img width="1369" height="894" alt="image" src="https://github.com/user-attachments/assets/4cb79d20-e5be-4953-bd5e-b517997df63d" />
+![Model comeback likelihood predictions](https://github.com/user-attachments/assets/4cb79d20-e5be-4953-bd5e-b517997df63d)
 
 To conclude whether this comeback likelihood is _disproportionate_ though, we need to compare to a control. To do this, I ran the same prediction model on the randomized, possession-by-possession data, and got this similar model:
 
-<img width="524" height="86" alt="image" src="https://github.com/user-attachments/assets/a977c49c-20be-45f2-b16e-f39c8393a4b6" />
+![Randomized control logistic regression output](https://github.com/user-attachments/assets/a977c49c-20be-45f2-b16e-f39c8393a4b6)
 
 In Tableau, I plotted the _difference_ between the probability of lead evaporation in the real data model **minus** the probability of lead evaporation in the random/control setting. If rubberbanding was a real phenomenon, the real data would show a larger than expected likelihood of lead disappearance.
 
-<img width="1369" height="935" alt="image" src="https://github.com/user-attachments/assets/4f8699ad-0cdd-4c23-9676-aa708b20a5c3" />
+![Difference in lead evaporation probability: Real data minus randomized control](https://github.com/user-attachments/assets/4f8699ad-0cdd-4c23-9676-aa708b20a5c3)
 
 Almost everywhere, the model based on the real data shows a higher probability of leads disappearing. This effect is strongest in the 10-20 point margin range and in the 1st quarter, but is consistent across the board (aside from the edge cases close to the end of the game).
 
 ## Conclusion
 
-Unfortunately, the way that this question was initially presented did not lend itself to a yes/no answer about whether rubber-banding is real. Instead, I hope I've left you with a few interesting perspectives on what it means to quantify rubber-banding, how to evaluate its presence against different types of controls, and where rubber-banding is most present in the NBA. I would love to hear what you think!
+> Unfortunately, the way that this question was initially presented did not lend itself to a yes/no answer about whether rubber-banding is real. Instead, I hope I've left you with a few interesting perspectives on what it means to quantify rubber-banding, how to evaluate its presence against different types of controls, and where rubber-banding is most present in the NBA. I would love to hear what you think!
