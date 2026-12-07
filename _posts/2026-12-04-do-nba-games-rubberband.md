@@ -381,3 +381,7 @@ In Tableau, I plotted the _difference_ between the probability of lead evaporati
 <img width="1369" height="935" alt="image" src="https://github.com/user-attachments/assets/4f8699ad-0cdd-4c23-9676-aa708b20a5c3" />
 
 Almost everywhere, the model based on the real data shows a higher probability of leads disappearing. This effect is strongest in the 10-20 point margin range and in the 1st quarter, but is consistent across the board (aside from the edge cases close to the end of the game).
+
+## Conclusion
+
+Unfortunately, the way that this question was initially presented did not lend itself to a yes/no answer about whether rubber-banding is real. Instead, I hope I've left you with a few interesting perspectives on what it means to quantify rubber-banding, how to evaluate its presence against different types of controls, and where rubber-banding is most present in the NBA. I would love to hear what you think!
