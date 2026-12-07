@@ -43,7 +43,7 @@ scoring_team_glm <- glm(leader_scored ~ prev_margin + overall_time_left, data = 
 
 This model has its intercept at -0.05, meaning that for margins below ~30, the trailing team is always predicted to be more likely to score. Interestingly, the more time that is left, the more likely the trailer is to score, but wider margins skew the model towards the leading team -- a contradictory result to the chart above.
 
-### Use the applet below to try your own combinations of margin/time-remaining and see how this simple model estimates the likelihood of each team to score:
+#### Use the applet below to try your own combinations of margin/time-remaining and see how this simple model estimates the likelihood of each team to score:
 
 <style>
   .nba-calc-card {
@@ -239,8 +239,121 @@ This model has its intercept at -0.05, meaning that for margins below ~30, the t
       <small style="color: var(--text-muted-color, #6c757d);">Logistic regression model predicting whether the leading team scores next</small>
     </div>
     <div class="nba-mode-tabs">
-      <button
+      <button type="button" class="nba-mode-btn active" id="btnModeMargin" onclick="setScoreMode('margin')">Point Margin</button>
+      <button type="button" class="nba-mode-btn" id="btnModeScore" onclick="setScoreMode('score')">Full Score</button>
+    </div>
+  </div>
+  <div class="nba-grid" id="marginRow">
+    <div class="nba-field">
+      <label for="nbaMarginInput">Current Lead Margin (Points)</label>
+      <input type="number" id="nbaMarginInput" value="25" min="0" max="100" oninput="updateNbaModel()">
+    </div>
+  </div>
+  <div class="nba-grid" id="scoreRow" style="display: none;">
+    <div class="nba-field">
+      <label for="nbaScoreA">Team A Score</label>
+      <input type="number" id="nbaScoreA" value="105" min="0" max="250" oninput="updateNbaModel()">
+    </div>
+    <div class="nba-field">
+      <label for="nbaScoreB">Team B Score</label>
+      <input type="number" id="nbaScoreB" value="80" min="0" max="250" oninput="updateNbaModel()">
+    </div>
+  </div>
+  <div class="nba-grid">
+    <div class="nba-field">
+      <label for="nbaQuarter">Quarter / Period</label>
+      <select id="nbaQuarter" onchange="updateNbaModel()">
+        <option value="1">1st Quarter (Q1)</option>
+        <option value="2">2nd Quarter (Q2)</option>
+        <option value="3">3rd Quarter (Q3)</option>
+        <option value="4" selected>4th Quarter (Q4)</option>
+        <option value="5">Overtime (OT)</option>
+      </select>
+    </div>
+    <div class="nba-field">
+      <label for="nbaMins">Minutes Left in Period</label>
+      <input type="number" id="nbaMins" value="5" min="0" max="12" oninput="updateNbaModel()">
+    </div>
+    <div class="nba-field">
+      <label for="nbaSecs">Seconds Left in Period</label>
+      <input type="number" id="nbaSecs" value="30" min="0" max="59" oninput="updateNbaModel()">
+    </div>
+  </div>
+  <div class="nba-results-box">
+    <div class="nba-bars-chart">
+      <div class="nba-50-line"><span class="nba-50-tag">50% Toss-up</span></div>
+      <div class="nba-bar-col">
+        <div class="nba-bar-pct" id="resProbLead" style="color: #2b8a3e;">--%</div>
+        <div class="nba-bar-rect" id="barLeadRect" style="height: 50%; background: #2b8a3e;"></div>
+      </div>
+      <div class="nba-bar-col">
+        <div class="nba-bar-pct" id="resProbTrail" style="color: #e05353;">--%</div>
+        <div class="nba-bar-rect" id="barTrailRect" style="height: 50%; background: #e05353;"></div>
+      </div>
+    </div>
+    <div class="nba-bar-captions">
+      <div class="nba-bar-caption">Leading Team</div>
+      <div class="nba-bar-caption">Trailing Team</div>
+    </div>
+    <div class="nba-formula-box">
+      <div class="nba-formula-label">Live Model Equation (Log-Odds &rarr; Probability)</div>
+      <div id="liveFormulaLogOdds"></div>
+      <div id="liveFormulaProb"></div>
+    </div>
+    <div class="nba-context-note" id="nbaContextNote"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var currentMode = 'margin';
+  window.setScoreMode = function(mode) {
+    currentMode = mode;
+    document.getElementById('btnModeMargin').className = mode === 'margin' ? 'nba-mode-btn active' : 'nba-mode-btn';
+    document.getElementById('btnModeScore').className = mode === 'score' ? 'nba-mode-btn active' : 'nba-mode-btn';
+    document.getElementById('marginRow').style.display = mode === 'margin' ? 'grid' : 'none';
+    document.getElementById('scoreRow').style.display = mode === 'score' ? 'grid' : 'none';
+    window.updateNbaModel();
+  };
+  window.updateNbaModel = function() {
+    var margin = 0;
+    var scoreNote = '';
+    if (currentMode === 'margin') {
+      margin = Math.abs(parseFloat(document.getElementById('nbaMarginInput').value) || 0);
+    } else {
+      var sA = parseFloat(document.getElementById('nbaScoreA').value) || 0;
+      var sB = parseFloat(document.getElementById('nbaScoreB').value) || 0;
+      margin = Math.abs(sA - sB);
+      if (sA > sB) scoreNote = ' (Team A leads by ' + margin + ')';
+      else if (sB > sA) scoreNote = ' (Team B leads by ' + margin + ')';
+      else scoreNote = ' (Tied game)';
+    }
+    var q = parseInt(document.getElementById('nbaQuarter').value, 10);
+    var mins = Math.max(0, Math.min(12, parseFloat(document.getElementById('nbaMins').value) || 0));
+    var secs = Math.max(0, Math.min(59, parseFloat(document.getElementById('nbaSecs').value) || 0));
+    var qSecsLeft = (mins * 60) + secs;
+    var remQuarters = q <= 4 ? (4 - q) : 0;
+    var totalSecsLeft = (remQuarters * 720) + qSecsLeft;
+    var z = -0.05016 + (0.001461 * margin) - (0.0001088 * totalSecsLeft);
+    var probLead = 1 / (1 + Math.exp(-z));
+    var probTrail = 1 - probLead;
+    var pctLead = (probLead * 100).toFixed(2);
+    var pctTrail = (probTrail * 100).toFixed(2);
+    document.getElementById('resProbLead').textContent = pctLead + '%';
+    document.getElementById('resProbTrail').textContent = pctTrail + '%';
+    var leadHeight = Math.max(10, Math.min(95, ((probLead * 100 - 40) / 20) * 100));
+    var trailHeight = Math.max(10, Math.min(95, ((probTrail * 100 - 40) / 20) * 100));
+    document.getElementById('barLeadRect').style.height = leadHeight.toFixed(1) + '%';
+    document.getElementById('barTrailRect').style.height = trailHeight.toFixed(1) + '%';
+    document.getElementById('liveFormulaLogOdds').innerHTML =
+      'z = -0.05016 + (0.001461 &times; <span class="nba-hl-margin">' + margin + '</span>) - (0.0001088 &times; <span class="nba-hl-time">' + totalSecsLeft + '</span>) = <strong>' + z.toFixed(4) + '</strong>';
+    document.getElementById('liveFormulaProb').innerHTML =
+      'P(Leader Scores) = 1 / (1 + e<sup>-(' + z.toFixed(4) + ')</sup>) = <span class="nba-hl-result">' + pctLead + '%</span>';
+    var breakevenMargin = Math.ceil((0.05016 + 0.0001088 * totalSecsLeft) / 0.001461);
+    var favored = probLead > 0.5 ? 'leading team' : 'trailing team';
+    document.getElementById('nbaContextNote').innerHTML =
+      '<strong>Model Takeaway:</strong> With <strong>' + totalSecsLeft.toLocaleString() + 's</strong> left in regulation and a <strong>' + margin + '-pt</strong> margin' + scoreNote + ', the model favors the <strong>' + favored + '</strong> to score next (' + pctLead + '% vs. ' + pctTrail + '%). At this exact timestamp, the leader needs a <strong>' + breakevenMargin + '+ pt</strong> lead to cross 50%.';
+  };
   window.updateNbaModel();
 })();
 </script>
-
