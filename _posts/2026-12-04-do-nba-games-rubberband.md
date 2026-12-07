@@ -131,60 +131,104 @@ This model has its intercept at -0.05, meaning that for margins below ~30, the t
     border-radius: 10px;
     padding: 1.25rem;
   }
-  .nba-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-    text-align: center;
-    margin-bottom: 1rem;
+  .nba-bars-chart {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 2.5rem;
+    height: 150px;
+    padding: 1rem 1rem 0 1rem;
+    border-bottom: 2px solid var(--border-color, #ced4da);
+    margin-bottom: 0.75rem;
   }
-  .nba-metric-label {
-    font-size: 0.75rem;
+  .nba-50-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 50%;
+    border-top: 1px dashed var(--text-muted-color, #adb5bd);
+    pointer-events: none;
+  }
+  .nba-50-tag {
+    position: absolute;
+    right: 0.5rem;
+    top: -1.15rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted-color, #6c757d);
+  }
+  .nba-bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 110px;
+    height: 100%;
+    justify-content: flex-end;
+    z-index: 1;
+  }
+  .nba-bar-pct {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  .nba-bar-rect {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+    transition: height 0.25s ease;
+    min-height: 8px;
+  }
+  .nba-bar-captions {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    text-align: center;
+    margin-bottom: 1.15rem;
+  }
+  .nba-bar-caption {
+    width: 110px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted-color, #6c757d);
+  }
+  .nba-formula-box {
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #dee2e6);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    margin-bottom: 0.85rem;
+  }
+  .nba-formula-label {
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--text-muted-color, #6c757d);
     margin-bottom: 0.25rem;
   }
-  .nba-metric-val {
-    font-size: 1.4rem;
+  .nba-hl-margin {
+    color: #0d6efd;
     font-weight: 700;
-    line-height: 1.2;
   }
-  .nba-bar-wrapper {
-    margin: 0.75rem 0;
+  .nba-hl-time {
+    color: #d9480f;
+    font-weight: 700;
   }
-  .nba-bar-labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.8rem;
-    font-weight: 600;
-    margin-bottom: 0.3rem;
-  }
-  .nba-bar-track {
-    height: 10px;
-    width: 100%;
-    background: #e05353;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .nba-bar-fill {
-    height: 100%;
-    background: #2b8a3e;
-    transition: width 0.25s ease;
+  .nba-hl-result {
+    color: #2b8a3e;
+    font-weight: 700;
   }
   .nba-context-note {
-    margin-top: 0.85rem;
-    padding-top: 0.75rem;
-    border-top: 1px dashed var(--border-color, #dee2e6);
     font-size: 0.88rem;
     line-height: 1.45;
     color: var(--text-color, #495057);
-  }
-  @media (max-width: 576px) {
-    .nba-metrics {
-      grid-template-columns: 1fr;
-      gap: 0.85rem;
-    }
   }
 </style>
 
@@ -195,124 +239,7 @@ This model has its intercept at -0.05, meaning that for margins below ~30, the t
       <small style="color: var(--text-muted-color, #6c757d);">Logistic regression model predicting whether the leading team scores next</small>
     </div>
     <div class="nba-mode-tabs">
-      <button type="button" class="nba-mode-btn active" id="btnModeMargin" onclick="setScoreMode('margin')">Point Margin</button>
-      <button type="button" class="nba-mode-btn" id="btnModeScore" onclick="setScoreMode('score')">Full Score</button>
-    </div>
-  </div>
-  <div class="nba-grid" id="marginRow">
-    <div class="nba-field">
-      <label for="nbaMarginInput">Current Lead Margin (Points)</label>
-      <input type="number" id="nbaMarginInput" value="10" min="0" max="100" oninput="updateNbaModel()">
-    </div>
-  </div>
-  <div class="nba-grid" id="scoreRow" style="display: none;">
-    <div class="nba-field">
-      <label for="nbaScoreA">Team A Score</label>
-      <input type="number" id="nbaScoreA" value="98" min="0" max="250" oninput="updateNbaModel()">
-    </div>
-    <div class="nba-field">
-      <label for="nbaScoreB">Team B Score</label>
-      <input type="number" id="nbaScoreB" value="88" min="0" max="250" oninput="updateNbaModel()">
-    </div>
-  </div>
-  <div class="nba-grid">
-    <div class="nba-field">
-      <label for="nbaQuarter">Quarter / Period</label>
-      <select id="nbaQuarter" onchange="updateNbaModel()">
-        <option value="1">1st Quarter (Q1)</option>
-        <option value="2">2nd Quarter (Q2)</option>
-        <option value="3">3rd Quarter (Q3)</option>
-        <option value="4" selected>4th Quarter (Q4)</option>
-        <option value="5">Overtime (OT)</option>
-      </select>
-    </div>
-    <div class="nba-field">
-      <label for="nbaMins">Minutes Left in Period</label>
-      <input type="number" id="nbaMins" value="4" min="0" max="12" oninput="updateNbaModel()">
-    </div>
-    <div class="nba-field">
-      <label for="nbaSecs">Seconds Left in Period</label>
-      <input type="number" id="nbaSecs" value="30" min="0" max="59" oninput="updateNbaModel()">
-    </div>
-  </div>
-  <div class="nba-results-box">
-    <div class="nba-metrics">
-      <div>
-        <div class="nba-metric-label">Leading Team Prob.</div>
-        <div class="nba-metric-val" id="resProbLead" style="color: #2b8a3e;">--%</div>
-      </div>
-      <div>
-        <div class="nba-metric-label">Odds (Lead : Trail)</div>
-        <div class="nba-metric-val" id="resOdds">--</div>
-      </div>
-      <div>
-        <div class="nba-metric-label">Implied Moneyline</div>
-        <div class="nba-metric-val" id="resMoneyline">--</div>
-      </div>
-    </div>
-    <div class="nba-bar-wrapper">
-      <div class="nba-bar-labels">
-        <span style="color: #2b8a3e;">Leader Scores: <span id="barLeadText">--%</span></span>
-        <span style="color: #e05353;">Trailer Scores: <span id="barTrailText">--%</span></span>
-      </div>
-      <div class="nba-bar-track">
-        <div class="nba-bar-fill" id="barLeadFill" style="width: 50%;"></div>
-      </div>
-    </div>
-    <div class="nba-context-note" id="nbaContextNote"></div>
-  </div>
-</div>
-
-<script>
-(function() {
-  var currentMode = 'margin';
-  window.setScoreMode = function(mode) {
-    currentMode = mode;
-    document.getElementById('btnModeMargin').className = mode === 'margin' ? 'nba-mode-btn active' : 'nba-mode-btn';
-    document.getElementById('btnModeScore').className = mode === 'score' ? 'nba-mode-btn active' : 'nba-mode-btn';
-    document.getElementById('marginRow').style.display = mode === 'margin' ? 'grid' : 'none';
-    document.getElementById('scoreRow').style.display = mode === 'score' ? 'grid' : 'none';
-    window.updateNbaModel();
-  };
-  window.updateNbaModel = function() {
-    var margin = 0;
-    var scoreNote = '';
-    if (currentMode === 'margin') {
-      margin = Math.abs(parseFloat(document.getElementById('nbaMarginInput').value) || 0);
-    } else {
-      var sA = parseFloat(document.getElementById('nbaScoreA').value) || 0;
-      var sB = parseFloat(document.getElementById('nbaScoreB').value) || 0;
-      margin = Math.abs(sA - sB);
-      if (sA > sB) scoreNote = ' (Team A leads by ' + margin + ')';
-      else if (sB > sA) scoreNote = ' (Team B leads by ' + margin + ')';
-      else scoreNote = ' (Tied game)';
-    }
-    var q = parseInt(document.getElementById('nbaQuarter').value, 10);
-    var mins = Math.max(0, Math.min(12, parseFloat(document.getElementById('nbaMins').value) || 0));
-    var secs = Math.max(0, Math.min(59, parseFloat(document.getElementById('nbaSecs').value) || 0));
-    var qSecsLeft = (mins * 60) + secs;
-    var remQuarters = q <= 4 ? (4 - q) : 0;
-    var totalSecsLeft = (remQuarters * 720) + qSecsLeft;
-    var z = -0.05016 + (0.001461 * margin) - (0.0001088 * totalSecsLeft);
-    var odds = Math.exp(z);
-    var probLead = 1 / (1 + Math.exp(-z));
-    var probTrail = 1 - probLead;
-    var pctLead = (probLead * 100).toFixed(2);
-    var pctTrail = (probTrail * 100).toFixed(2);
-    var ml = probLead >= 0.5
-      ? '-' + Math.round((probLead / (1 - probLead)) * 100)
-      : '+' + Math.round(((1 - probLead) / probLead) * 100);
-    document.getElementById('resProbLead').textContent = pctLead + '%';
-    document.getElementById('resOdds').textContent = odds.toFixed(3) + ' : 1';
-    document.getElementById('resMoneyline').textContent = ml;
-    document.getElementById('barLeadText').textContent = pctLead + '%';
-    document.getElementById('barTrailText').textContent = pctTrail + '%';
-    document.getElementById('barLeadFill').style.width = pctLead + '%';
-    var breakevenMargin = Math.ceil((0.05016 + 0.0001088 * totalSecsLeft) / 0.001461);
-    var favored = probLead > 0.5 ? 'leading team' : 'trailing team';
-    document.getElementById('nbaContextNote').innerHTML =
-      '<strong>Model Takeaway:</strong> With <strong>' + totalSecsLeft.toLocaleString() + 's</strong> left in regulation and a <strong>' + margin + '-pt</strong> margin' + scoreNote + ', the model favors the <strong>' + favored + '</strong> to score next (' + pctLead + '% vs. ' + pctTrail + '%). At this exact timestamp, the leader needs a <strong>' + breakevenMargin + '+ pt</strong> lead to cross 50%.';
-  };
+      <button
   window.updateNbaModel();
 })();
 </script>
