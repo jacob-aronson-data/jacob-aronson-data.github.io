@@ -26,7 +26,7 @@ One of the challenges here is that there is no singular way to quantify what rub
 | 4 | 47.0%     | 50.3%     | 2.8% |
 | All | 45.2%     | 50.4%     | 4.3% |
 
-At first, I thought this was a striking result, but the statistician in me wanted to confirm. To do so, I tried two controls -- shuffling the order of the baskets in the game, and simulating entire random games with alternating possessions. In both cases, a similar outcome occurred! After a lot of thinking and (mostly) understanding the combinatorics of the problem, it seems the trailer is systematically more likely -- I think it has something to do with rapid score alternation in close games. The best explanation of this phenomenon I could find is in this paper, [On Card Guessing With Two Types of Cards](https://arxiv.org/pdf/2303.04609).
+At first, I thought this was a striking result, but the statistician in me wanted to confirm. To do so, I tried two controls -- shuffling the order of the baskets in the game, and simulating entire random games with alternating possessions. In both cases, a similar outcome occurred, but for different reasons. In the case of shuffling the order of the baskets, the game becomes a combinatorics problem favoring the trailing team (similar to the conclusion in "On Card Guessing With Two Types of Cards" https://arxiv.org/pdf/2303.04609), and in the case of alternating baskets, periods of lead swapping (i.e. 2-3, 4-3, 4-5, etc...) contribute to that bias toward the trailing team. The table below is from my simulation of the latter
 
 | Quarter | Leading Team Scores | Trailing Team Scores | Was Tied |
 |:-------:|:-------------------:|:--------------------:|:--------:|
@@ -40,3 +40,5 @@ To escape the dependence and combinatorics I accidentally stumbled into, I decid
 
 ![Who Scores Next](/assets/img/who_scores_next.png)
 _Figure 1: Probability of who scores next based on current game margin._
+
+It looks like for any given margin, the trailing team is more likely to score. The effect seems to increase with the size of the margin, with the largest spike at the jump from a 30 to 31 point margin.
