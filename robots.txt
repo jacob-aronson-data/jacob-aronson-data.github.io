@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jacob-aronson-data.github.io/sitemap.xml
