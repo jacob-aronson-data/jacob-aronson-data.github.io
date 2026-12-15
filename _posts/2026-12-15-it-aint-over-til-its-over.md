@@ -4,3 +4,61 @@ date: 2026-12-15 08:30:00 -0500
 categories: [Sports, NFL]
 tags: [nfl, football, sports-analytics, data-analysis, win-probability, statistics]
 ---
+
+## Game Over?
+
+Sports are full of sayings about not trusting a game's outcome until the very end:
+
+> - *"It ain't over 'til it's over"*
+> - *"It's not over until the fat lady sings"*
+> - *"It's not over until the final buzzer"*
+> - *"Play to the whistle"*
+> - *"Never say die"*
+
+A lot of the time these clichés hold true — especially in some of the greatest comebacks in recent memory, like the **Vikings storming back from 33–0** or the **Patriots winning Super Bowl LI from down 28–3**. Sometimes, though, a comeback is so mathematically unlikely that fans, hesitant commentators, and even players themselves acknowledge the game as "pretty much over." Because debating when a game is truly done is a staple of sports talk, this post explores three ways to quantify "overness" in the NFL. We'll investigate three metrics of "overness" to see how they compare in terms of intuitiveness and final result prediction accuracy. Here are our three methods for determining "overness".
+
+| Method | Definition |
+| :--- | :--- |
+| **1. Terminal Lead** | Once the team that ultimately wins the game takes the lead that continues until the final result, that will be called a terminal lead. |
+| **2. Insurmountable Total** | Once the team that wins the game scores more points than the final total of the loser, the game is considered "over" since the losing team could not have possibly caught up. |
+| **3. `nflfastR` Win Probability** | A binary prediction model built into the nflfastR package, taking into account score, time remaining, and other game circumstances. |
+
+## 1. Terminal Lead
+
+[Analysis]
+
+```r
+# R code
+```
+
+![Chart 1](/assets/img/posts/chart-1.png)
+_Caption_
+
+## 2. Outscoring the Loser's Final Total
+
+[Analysis]
+
+```r
+# R code
+```
+
+![Chart 2](/assets/img/posts/chart-2.png)
+_Caption_
+
+## 3. `nflfastR` Win Probability Model
+
+[Analysis]
+
+```r
+# R code
+```
+
+![Chart 3](/assets/img/posts/chart-3.png)
+_Caption_
+
+## Comparison & Takeaways
+
+> [Key takeaway]
+{: .prompt-info }
+
+[Conclusion]
