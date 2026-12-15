@@ -25,7 +25,10 @@ A lot of the time these clichés hold true — especially in some of the greates
 
 ## Getting Data
 
-To compute these metrics, we need some data, which I obtained from the NFLverse play-by-play data available on their github page (INSERT LINK HERE). After isolating only the scoring plays, I scaffolded each minute of the game to get the minute-by-minute scorelines throughout the game. A sample of the final data is here:
+To compute these metrics, we need some data, which I obtained from the [nflverse play-by-play data repository on GitHub](https://github.com/nflverse/nflverse-data). After isolating only the scoring plays, I scaffolded each minute of the game to get the minute-by-minute scorelines throughout the game. A sample of the final data is here:
+
+![Sample of scaffolded minute-by-minute NFL scoreline data](/assets/img/NFL%20Data%20Sample.png)
+_Sample of the scaffolded minute-by-minute scoreline data._
 
 
 ## 2. Outscoring the Loser's Final Total
