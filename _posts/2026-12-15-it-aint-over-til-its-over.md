@@ -30,8 +30,25 @@ To compute these metrics, we need some data, which I obtained from the [nflverse
 ![Sample of scaffolded minute-by-minute NFL scoreline data](/assets/img/NFL%20Data%20Sample.png)
 _Sample of the scaffolded minute-by-minute scoreline data._
 
+## 2. Terminal Leads
 
-## 2. Outscoring the Loser's Final Total
+The first method for deeming a game "over" is the terminal lead. This is a formalization of the feeling that "the losing team could never come back", meaning that the current leading team will persist as the leading team until they become the winning team. After loading our data into Tableau, we need a few sequential calculations to visualize this logic.
+
+First, we get the **Final Score Differential** using these nested LODs, which find the last minute of a given game and return the scoring differential at that minute:
+
+```sql
+{FIXED [Game Id]:
+    MAX(IF [Minute] = {FIXED [Game Id]: MAX([Minute])} THEN [Score Diff] END)}
+```
+{: file="Final Score Differential (Tableau Calculated Field)" }
+
+Then, we find the latest minute such that the ultimately winning team is _not_ winning, meaning during that minute, the terminal lead was obtained. I refer to this as the **Decisive Minute**.
+
+```sql
+{FIXED [Game Id]:
+    MAX(IF SIGN([Score Diff]) != SIGN([Final Score Differential]) THEN [Minute] END)}
+```
+{: file="Terminal Lead Minute (Tableau Calculated Field)" }
 
 [Analysis]
 
