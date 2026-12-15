@@ -25,36 +25,16 @@ A lot of the time these clichés hold true — especially in some of the greates
 
 ## 1. Terminal Lead
 
-[Analysis]
-
-```r
-# R code
-```
-
-![Chart 1](/assets/img/posts/chart-1.png)
-_Caption_
 
 ## 2. Outscoring the Loser's Final Total
 
 [Analysis]
 
-```r
-# R code
-```
-
-![Chart 2](/assets/img/posts/chart-2.png)
-_Caption_
-
 ## 3. `nflfastR` Win Probability Model
 
 [Analysis]
 
-```r
-# R code
-```
 
-![Chart 3](/assets/img/posts/chart-3.png)
-_Caption_
 
 ## Comparison & Takeaways
 
