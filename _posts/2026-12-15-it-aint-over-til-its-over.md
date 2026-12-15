@@ -27,8 +27,9 @@ A lot of the time these clichés hold true — especially in some of the greates
 
 To compute these metrics, we need some data, which I obtained from the [nflverse play-by-play data repository on GitHub](https://github.com/nflverse/nflverse-data). After isolating only the scoring plays, I scaffolded each minute of the game to get the minute-by-minute scorelines throughout the game. A sample of the final data is here:
 
-![Sample of scaffolded minute-by-minute NFL scoreline data](/assets/img/NFL%20Data%20Sample.png)
+![Sample of scaffolded minute-by-minute NFL scoreline data](/assets/img/NFL%20Data%20Sample.png){: .shadow .rounded-10 }
 _Sample of the scaffolded minute-by-minute scoreline data._
+
 
 ## 2. Terminal Leads
 
@@ -50,13 +51,13 @@ Then, we find the latest minute such that the ultimately winning team is _not_ w
 ```
 {: file="Terminal Lead Minute (Tableau Calculated Field)" }
 
-<div style="position: relative; width: 100%; height: 850px; overflow: hidden;">
+<div style="max-width: 850px; margin: 2rem auto; border: 1px solid #e1e4e8; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden;">
   <iframe
     src="https://public.tableau.com/views/NFLTerminalLeads/Dashboard1?:showVizHome=no&:embed=true"
     width="100%"
-    height="100%"
+    height="720"
     frameborder="0"
-    style="border: none;"
+    style="border: none; display: block;"
     allowfullscreen>
   </iframe>
 </div>
