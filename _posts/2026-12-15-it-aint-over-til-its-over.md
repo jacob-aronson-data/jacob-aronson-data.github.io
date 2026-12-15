@@ -53,7 +53,7 @@ Then, we find the latest minute such that the ultimately winning team is _not_ w
 
 With those two fields calculated, we can plot the minute-by-minute scoring progression of any game in the dataset and pinpoint the exact moment the terminal lead took hold. Use the selector on the right to click through different matchups—starting with Arizona's last-minute 25–24 comeback over Philadelphia in Week 1 of 1999, where the decisive lead wasn't locked in until Minute 60:
 
-<div style="width: 100%; height: 680px; margin: 1.5rem 0; overflow: hidden;">
+<div style="width: 100%; height: 780px; margin: 1.5rem 0; overflow: hidden;">
   <iframe
     src="https://public.tableau.com/views/NFLTerminalLeads/Dashboard1?:showVizHome=no&:embed=true"
     width="100%"
