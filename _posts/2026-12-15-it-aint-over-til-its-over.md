@@ -23,7 +23,9 @@ A lot of the time these clichés hold true — especially in some of the greates
 | **2. Insurmountable Total** | Once the team that wins the game scores more points than the final total of the loser, the game is considered "over" since the losing team could not have possibly caught up. |
 | **3. `nflfastR` Win Probability** | A binary prediction model built into the nflfastR package, taking into account score, time remaining, and other game circumstances. |
 
-## 1. Terminal Lead
+## Getting Data
+
+To compute these metrics, we need some data, which I obtained from the NFLverse play-by-play data available on their github page (INSERT LINK HERE). After isolating only the scoring plays, I scaffolded each minute of the game to get the minute-by-minute scorelines throughout the game. A sample of the final data is here:
 
 
 ## 2. Outscoring the Loser's Final Total
