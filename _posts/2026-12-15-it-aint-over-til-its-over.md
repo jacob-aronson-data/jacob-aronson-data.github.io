@@ -50,6 +50,17 @@ Then, we find the latest minute such that the ultimately winning team is _not_ w
 ```
 {: file="Terminal Lead Minute (Tableau Calculated Field)" }
 
+<div style="position: relative; width: 100%; height: 850px; overflow: hidden;">
+  <iframe
+    src="https://public.tableau.com/views/NFLTerminalLeads/Dashboard1?:showVizHome=no&:embed=true"
+    width="100%"
+    height="100%"
+    frameborder="0"
+    style="border: none;"
+    allowfullscreen>
+  </iframe>
+</div>
+
 [Analysis]
 
 ## 3. `nflfastR` Win Probability Model
