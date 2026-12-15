@@ -19,9 +19,9 @@ A lot of the time these clichés hold true — especially in some of the greates
 
 | Method | Definition |
 | :--- | :--- |
-| **1. Terminal Lead** | Once the team that ultimately wins the game takes the lead that continues until the final result, that will be called a terminal lead. |
-| **2. Insurmountable Total** | Once the team that wins the game scores more points than the final total of the loser, the game is considered "over" since the losing team could not have possibly caught up. |
-| **3. `nflfastR` Win Probability** | A binary prediction model built into the nflfastR package, taking into account score, time remaining, and other game circumstances. |
+| **1. Insurmountable Total** | Once the team that wins the game scores more points than the final total of the loser,<br>the game is considered "over" since the losing team could not have possibly caught up. |
+| **2. Terminal Lead** | Once the team that ultimately wins the game takes the lead that continues until the final result,<br>that will be called a terminal lead. |
+| **3. `nflfastR` Win Probability** | A binary prediction model built into the `nflfastR` package, taking into account score,<br>time remaining, and other game circumstances. |
 
 ## Getting Data
 
