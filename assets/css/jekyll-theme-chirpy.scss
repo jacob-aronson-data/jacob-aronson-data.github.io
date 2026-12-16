@@ -8,7 +8,7 @@
 /* prettier-ignore */
 @use 'main {%- if jekyll.environment == 'production' -%}.bundle{%- endif -%}';
 
-/* --- 1. Logo Styling (Centered & Larger) --- */
+/* --- 1. Logo Styling (Centered & Larger — Preserved) --- */
 #sidebar .profile-wrapper {
   display: flex;
   flex-direction: column;
@@ -33,82 +33,114 @@
   object-fit: contain !important;
 }
 
-/* --- 2. Clean Layered Light Mode + Subtle Blue & Orange Accents --- */
+/* --- 2. Portfolio Palette (Paper, Ink, Cobalt, Coral) & Typography --- */
 html[data-mode='light'],
 html:not([data-mode]) {
-  /* Three-tier gray hierarchy */
-  --main-bg: #f1f4f8;          /* Soft cool-gray main background */
-  --sidebar-bg: #e2e8f0;       /* Darker slate-gray sidebar */
-  --card-bg: #ffffff;          /* Crisp white cards */
-  --card-hovor-bg: #f8fafc;
+  --main-bg: #f2f4fb;          /* Portfolio Paper */
+  --sidebar-bg: #e7ebf7;       /* Tinted Paper so dark BTL logo stays crisp */
+  --topbar-bg: #f2f4fb;
+  --card-bg: #ffffff;
+  --card-hovor-bg: #ffffff;
 
-  /* Typography & subtle dividers */
-  --heading-color: #0f172a;
-  --text-color: #1e293b;
-  --text-muted-color: #475569;
-  --main-border-color: #cbd5e1;
+  /* Ink (#171a3d) typography & borders */
+  --heading-color: #171a3d;
+  --text-color: #171a3d;
+  --text-muted-color: rgba(23, 26, 61, 0.68);
+  --main-border-color: rgba(23, 26, 61, 0.15);
 
-  /* Understated Royal Blue (#003F91) accents */
-  --link-color: #003F91;
-  --sidebar-active-color: #003F91;
-  --tag-bg: #e8eef5;
-  --tag-border: #cbd5e1;
-  --tag-hover: #003F91;
-  --btn-active-bg: #003F91;
-  --btn-active-border-color: #003F91;
+  /* Cobalt (#2b3bd6) accents */
+  --link-color: #2b3bd6;
+  --link-underline-color: rgba(43, 59, 214, 0.4);
+  --sidebar-active-color: #2b3bd6;
+  --site-title-color: #171a3d;
+  --site-subtitle-color: rgba(23, 26, 61, 0.72);
+  --sidebar-muted-color: rgba(23, 26, 61, 0.72);
+  --sidebar-hover-bg: rgba(23, 26, 61, 0.06);
+  --sidebar-border-color: rgba(23, 26, 61, 0.15);
+  --sidebar-btn-bg: #ffffff;
+  --sidebar-btn-color: #171a3d;
+  --tag-bg: #e7ebf7;
+  --tag-border: rgba(23, 26, 61, 0.15);
+  --tag-hover: #2b3bd6;
+  --btn-active-bg: #2b3bd6;
+  --btn-active-border-color: #2b3bd6;
 }
 
-/* Clean sidebar border—no orange stripe */
+/* Typography parity: Atkinson Hyperlegible body + Bricolage Grotesque headings */
+body {
+  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.62;
+}
+
+h1,
+h2,
+h3,
+h4,
+.site-title,
+#post-list .card-title,
+#topbar #breadcrumb {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+}
+
 html[data-mode='light'] #sidebar,
 html:not([data-mode]) #sidebar {
-  border-right: 1px solid #cbd5e1;
+  border-right: 2px solid rgba(23, 26, 61, 0.15);
 }
 
-/* Understated active sidebar tab: soft slate tint + bold blue text/icon */
 html[data-mode='light'] #sidebar ul li.nav-item.active .nav-link,
 html:not([data-mode]) #sidebar ul li.nav-item.active .nav-link {
-  background-color: #cbd5e1 !important;
-  color: #003F91 !important;
-  font-weight: 600;
+  background-color: rgba(43, 59, 214, 0.1) !important;
+  color: #2b3bd6 !important;
+  font-weight: 700;
 }
 
-/* Post cards: Crisp white elevated on darker gray with subtle shadow */
+/* Post cards: Crisp square corners, 2px Ink border, no drop-shadow slop */
 html[data-mode='light'] #post-list .card-wrapper,
 html:not([data-mode]) #post-list .card-wrapper {
   background-color: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 0 !important;
+  border: 2px solid rgba(23, 26, 61, 0.15) !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease;
 }
 
 html[data-mode='light'] #post-list .card-wrapper:hover,
 html:not([data-mode]) #post-list .card-wrapper:hover {
-  border-color: #003F91 !important;
-  box-shadow: 0 4px 12px rgba(0, 63, 145, 0.08);
+  border-color: #2b3bd6 !important;
 }
 
 /* Right-hand panel visual anchor */
 html[data-mode='light'] #panel-wrapper .access > section,
 html:not([data-mode]) #panel-wrapper .access > section {
-  border-left: 2px solid #cbd5e1;
+  border-left: 2px solid rgba(23, 26, 61, 0.15);
   padding-left: 0.85rem;
 }
 
-/* Whisper-quiet orange (#FD6300) only on text link hover & subtle post heading accent */
+/* Coral (#ff6b4a) hover underlines & keyboard focus rings */
 html[data-mode='light'] a:hover,
 html:not([data-mode]) a:hover {
-  color: #FD6300 !important;
+  color: #2b3bd6 !important;
+  text-decoration-color: #ff6b4a !important;
 }
 
 html[data-mode='light'] .post-content h2,
 html:not([data-mode]) .post-content h2 {
-  border-bottom: 2px solid rgba(253, 99, 0, 0.35);
+  border-bottom: 2px solid rgba(23, 26, 61, 0.15);
   padding-bottom: 0.35rem;
 }
 
-/* --- 3. Layout Width, Topbar "Home" Title & Search Alignment --- */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ff6b4a !important;
+  outline-offset: 2px;
+}
+
+/* --- 3. Layout Width, Topbar "Home" Title & Search Alignment (Preserved) --- */
 @media (min-width: 1200px) {
-  /* Let the main container and cards use the extra horizontal space */
   #main-wrapper > .container {
     max-width: 100% !important;
     padding-left: 2rem !important;
@@ -120,20 +152,17 @@ html:not([data-mode]) .post-content h2 {
     padding-right: 1.5rem !important;
   }
 
-  /* Pull "Home" breadcrumb flush with the cards and make it larger */
   #topbar {
     padding-left: 0 !important;
     padding-right: 0 !important;
   }
 
   #topbar #breadcrumb {
-    font-size: 1.35rem !important;
-    font-weight: 700 !important;
+    font-size: 1.5rem !important;
     color: var(--heading-color) !important;
     padding-left: 0 !important;
   }
 
-  /* Align the Search bar with "Recently Updated" & "Trending Tags" */
   #panel-wrapper {
     padding-left: 1rem !important;
   }
