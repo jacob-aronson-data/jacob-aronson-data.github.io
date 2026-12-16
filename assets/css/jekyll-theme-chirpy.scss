@@ -8,7 +8,7 @@
 /* prettier-ignore */
 @use 'main {%- if jekyll.environment == 'production' -%}.bundle{%- endif -%}';
 
-/* --- 1. Logo Styling (Centered & Larger — Preserved) --- */
+/* --- 1. Logo Styling (Centered & Larger on Deep Ink Sidebar) --- */
 #sidebar .profile-wrapper {
   display: flex;
   flex-direction: column;
@@ -19,56 +19,59 @@
 }
 
 #avatar {
-  border-radius: 0 !important;
+  border-radius: 9999px !important;
   box-shadow: none !important;
-  width: 9.5rem !important;
-  height: 9.5rem !important;
-  margin: 0 auto 0.75rem auto !important;
+  border: 2px solid rgba(255, 255, 255, 0.25) !important;
+  width: 9rem !important;
+  height: 9rem !important;
+  margin: 0 auto 0.85rem auto !important;
 }
 
 #avatar img {
-  border-radius: 0 !important;
+  border-radius: 9999px !important;
   width: 100% !important;
   height: 100% !important;
-  object-fit: contain !important;
+  object-fit: cover !important;
 }
 
-/* --- 2. Portfolio Palette (Paper, Ink, Cobalt, Coral) & Typography --- */
+/* --- 2. Bold Portfolio Palette: Paper + Deep Ink Sidebar + Cobalt Accents --- */
+:root,
 html[data-mode='light'],
+html[data-mode='dark'],
 html:not([data-mode]) {
-  --main-bg: #f2f4fb;          /* Portfolio Paper */
-  --sidebar-bg: #e7ebf7;       /* Tinted Paper so dark BTL logo stays crisp */
-  --topbar-bg: #f2f4fb;
-  --card-bg: #ffffff;
-  --card-hovor-bg: #ffffff;
+  --main-bg: #f2f4fb !important;
+  --sidebar-bg: #171a3d !important;
+  --topbar-bg: #f2f4fb !important;
+  --card-bg: #ffffff !important;
+  --card-hovor-bg: #ffffff !important;
 
-  /* Ink (#171a3d) typography & borders */
-  --heading-color: #171a3d;
-  --text-color: #171a3d;
-  --text-muted-color: rgba(23, 26, 61, 0.68);
-  --main-border-color: rgba(23, 26, 61, 0.15);
+  --heading-color: #171a3d !important;
+  --text-color: #171a3d !important;
+  --text-muted-color: rgba(23, 26, 61, 0.7) !important;
+  --main-border-color: rgba(23, 26, 61, 0.16) !important;
 
-  /* Cobalt (#2b3bd6) accents */
-  --link-color: #2b3bd6;
-  --link-underline-color: rgba(43, 59, 214, 0.4);
-  --sidebar-active-color: #2b3bd6;
-  --site-title-color: #171a3d;
-  --site-subtitle-color: rgba(23, 26, 61, 0.72);
-  --sidebar-muted-color: rgba(23, 26, 61, 0.72);
-  --sidebar-hover-bg: rgba(23, 26, 61, 0.06);
-  --sidebar-border-color: rgba(23, 26, 61, 0.15);
-  --sidebar-btn-bg: #ffffff;
-  --sidebar-btn-color: #171a3d;
-  --tag-bg: #e7ebf7;
-  --tag-border: rgba(23, 26, 61, 0.15);
-  --tag-hover: #2b3bd6;
-  --btn-active-bg: #2b3bd6;
-  --btn-active-border-color: #2b3bd6;
+  --link-color: #2b3bd6 !important;
+  --link-underline-color: rgba(43, 59, 214, 0.45) !important;
+  --site-title-color: #ffffff !important;
+  --site-subtitle-color: rgba(255, 255, 255, 0.8) !important;
+  --sidebar-muted-color: rgba(255, 255, 255, 0.78) !important;
+  --sidebar-active-color: #ffc53d !important;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.1) !important;
+  --sidebar-border-color: rgba(255, 255, 255, 0.15) !important;
+  --sidebar-btn-bg: rgba(255, 255, 255, 0.12) !important;
+  --sidebar-btn-color: #ffffff !important;
+
+  --tag-bg: #e4e8f8 !important;
+  --tag-border: rgba(43, 59, 214, 0.25) !important;
+  --tag-hover: #2b3bd6 !important;
+  --btn-active-bg: #2b3bd6 !important;
+  --btn-active-border-color: #2b3bd6 !important;
 }
 
-/* Typography parity: Atkinson Hyperlegible body + Bricolage Grotesque headings */
 body {
-  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+  background-color: #f2f4fb !important;
+  color: #171a3d !important;
+  font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif !important;
   font-size: 1.05rem;
   line-height: 1.62;
 }
@@ -86,50 +89,60 @@ h4,
   line-height: 1.06;
 }
 
-html[data-mode='light'] #sidebar,
-html:not([data-mode]) #sidebar {
-  border-right: 2px solid rgba(23, 26, 61, 0.15);
+#sidebar {
+  background-color: #171a3d !important;
+  border-right: none !important;
 }
 
-html[data-mode='light'] #sidebar ul li.nav-item.active .nav-link,
-html:not([data-mode]) #sidebar ul li.nav-item.active .nav-link {
-  background-color: rgba(43, 59, 214, 0.1) !important;
-  color: #2b3bd6 !important;
+#sidebar .site-title a {
+  color: #ffffff !important;
+}
+
+#sidebar ul li.nav-item.active .nav-link {
+  background-color: #2b3bd6 !important;
+  color: #ffffff !important;
   font-weight: 700;
 }
 
-/* Post cards: Crisp square corners, 2px Ink border, no drop-shadow slop */
-html[data-mode='light'] #post-list .card-wrapper,
-html:not([data-mode]) #post-list .card-wrapper {
+#sidebar .sidebar-bottom a,
+#sidebar .sidebar-bottom button {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+#sidebar .sidebar-bottom a:hover,
+#sidebar .sidebar-bottom button:hover {
+  background-color: #ffc53d !important;
+  color: #171a3d !important;
+}
+
+/* Post cards: Crisp square corners, 2px Ink border, Cobalt hover */
+#post-list .card-wrapper {
   background-color: #ffffff !important;
   border-radius: 0 !important;
-  border: 2px solid rgba(23, 26, 61, 0.15) !important;
+  border: 2px solid rgba(23, 26, 61, 0.16) !important;
   box-shadow: none !important;
   transition: border-color 0.15s ease;
 }
 
-html[data-mode='light'] #post-list .card-wrapper:hover,
-html:not([data-mode]) #post-list .card-wrapper:hover {
+#post-list .card-wrapper:hover {
   border-color: #2b3bd6 !important;
 }
 
 /* Right-hand panel visual anchor */
-html[data-mode='light'] #panel-wrapper .access > section,
-html:not([data-mode]) #panel-wrapper .access > section {
-  border-left: 2px solid rgba(23, 26, 61, 0.15);
+#panel-wrapper .access > section {
+  border-left: 2px solid rgba(43, 59, 214, 0.3);
   padding-left: 0.85rem;
 }
 
 /* Coral (#ff6b4a) hover underlines & keyboard focus rings */
-html[data-mode='light'] a:hover,
-html:not([data-mode]) a:hover {
+#main-wrapper a:hover {
   color: #2b3bd6 !important;
   text-decoration-color: #ff6b4a !important;
 }
 
-html[data-mode='light'] .post-content h2,
-html:not([data-mode]) .post-content h2 {
-  border-bottom: 2px solid rgba(23, 26, 61, 0.15);
+.post-content h2 {
+  border-bottom: 2px solid rgba(43, 59, 214, 0.25);
   padding-bottom: 0.35rem;
 }
 
