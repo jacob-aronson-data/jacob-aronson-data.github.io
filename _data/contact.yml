@@ -13,6 +13,10 @@
 - type: rss
   icon: "fas fa-rss"
   noblank: true
+
+- type: portfolio
+  icon: "fas fa-chart-bar"
+  url: "https://jacob-portfolio-opal.vercel.app"
 # Uncomment and complete the url below to enable more contact options
 #
 # - type: mastodon
