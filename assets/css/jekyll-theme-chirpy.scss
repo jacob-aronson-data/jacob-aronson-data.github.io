@@ -21,8 +21,8 @@
 #avatar {
   border-radius: 9999px !important;
   box-shadow: none !important;
-  background-color: #f2f4fb !important;
-  border: 2px solid #f2f4fb !important;
+  border: none !important;
+  background: radial-gradient(circle, #f2f4fb 64%, transparent 65%) !important;
   width: 9rem !important;
   height: 9rem !important;
   margin: 0 auto 0.85rem auto !important;
@@ -32,7 +32,7 @@
   border-radius: 9999px !important;
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover !important;
+  object-fit: contain !important;
 }
 
 /* --- 2. Bold Portfolio Palette: Paper + Deep Ink Sidebar + Cobalt Accents --- */
